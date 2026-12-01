@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:#0a0918}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f4f2ff;
+ background:radial-gradient(ellipse at top,#3b2a7a 0%,#15122e 55%,#0a0918 100%) no-repeat;background-color:#0a0918;min-height:100vh;font-size:20px;line-height:1.5}
+a{color:#ffd86b}
+.haut{display:flex;align-items:center;gap:12px;padding:16px 24px;max-width:1100px;margin:0 auto}
+.haut img{width:48px;height:48px;border-radius:12px}
+.haut .nom{font-size:28px;font-weight:800;letter-spacing:1px}
+.menu{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.menu a{color:#f4f2ff;text-decoration:none;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600}
+.menu a.ici{background:#7c5cff}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:46px;line-height:1.15;margin:20px 0 12px}
+h2{font-size:30px;margin:28px 0 10px}
+.grand{font-size:24px;opacity:.95}
+.bandeau{display:inline-block;background:#ffd86b;color:#231a00;font-weight:700;padding:8px 16px;border-radius:12px;margin:8px 0}
+.bouton{display:block;font-family:inherit;text-align:center;text-decoration:none;font-size:26px;font-weight:800;color:#fff;
+ background:linear-gradient(135deg,#7c5cff,#c04cff);padding:24px 28px;border-radius:22px;margin:16px 0;box-shadow:0 8px 24px rgba(124,92,255,.45);border:0;width:100%;cursor:pointer}
+.bouton.vert{background:linear-gradient(135deg,#1fbf75,#18a0a0);box-shadow:0 8px 24px rgba(31,191,117,.35)}
+.bouton.gris{background:#3a3658;box-shadow:none}
+.bouton small{display:block;font-size:17px;font-weight:600;opacity:.9;margin-top:4px}
+.bouton.attente{opacity:.6;cursor:not-allowed}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.carte{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px}
+.carte .icone{font-size:44px}
+.carte strong{display:block;font-size:24px;margin:6px 0}
+.etapes{list-style:none;padding:0;counter-reset:e}
+.etapes li{counter-increment:e;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 18px 18px 78px;margin:12px 0;position:relative;font-size:22px}
+.etapes li::before{content:counter(e);position:absolute;left:18px;top:14px;width:44px;height:44px;border-radius:50%;background:#7c5cff;
+ display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+.note{background:rgba(255,216,107,.12);border-left:6px solid #ffd86b;padding:14px 18px;border-radius:12px;margin:18px 0}
+.pied{text-align:center;opacity:.75;padding:30px 16px;font-size:17px}
+/* Téléphone : tout en une colonne, boutons encore plus gros */
+body.tel{font-size:19px}
+body.tel .haut{flex-wrap:wrap;padding:14px 16px}
+body.tel .menu{margin-left:0;width:100%}
+body.tel .menu a{flex:1;text-align:center;padding:12px 6px;font-size:16px}
+body.tel main{padding:14px 16px}
+body.tel h1{font-size:34px}
+body.tel .cartes{grid-template-columns:1fr}
+body.tel .bouton{font-size:24px;padding:22px 18px}
+@media (max-width:800px){.cartes{grid-template-columns:1fr} h1{font-size:34px} .menu{margin-left:0;width:100%} .haut{flex-wrap:wrap}}
+.compteur{display:flex;flex-wrap:wrap;text-align:center;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 16px;margin:-4px 0 18px;font-size:21px}
+.compteur b{font-size:30px;color:#ffd86b}
+.mode-apercu{font-size:15px;opacity:.75;text-align:center}
+.avis{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;margin:10px 0}
+.avis p{margin:6px 0 0}
+.etoiles{color:#ffd86b;font-size:24px;letter-spacing:2px}
+.petit{font-size:16px;opacity:.75}
+.choix-etoiles{display:flex;gap:6px;margin:8px 0}
+.choix-etoiles button{font-size:40px;background:none;border:0;color:#5b567f;cursor:pointer;padding:0 4px}
+.choix-etoiles button.on{color:#ffd86b}
+form.avis-form input,form.avis-form textarea{width:100%;font-size:20px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;margin:6px 0 10px;font-family:inherit}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#moyenne{color:#ffd86b;font-weight:700}

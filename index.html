@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova — télécharger</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script src="donnees.js"></script></head>
+<body><header class="haut"><img src="img/icon-192.png" alt=""><span class="nom">NOVA</span></header>
+<main><span class="bandeau">Nova apprend encore</span><h1>Télécharge Nova</h1>
+<p class="grand">Tu es sur quoi ?</p>
+<a id="b-tel" class="bouton" href="telephone/index.html">📱 Téléphone</a>
+<div class="compteur">⬇️ <b data-total="telephone">0</b> sur téléphone</div>
+<a id="b-pc" class="bouton" href="pc/index.html">💻 Ordinateur (PC)</a>
+<div class="compteur">⬇️ <b data-total="pc">0</b> sur PC</div>
+<a class="bouton gris" href="tester/index.html">✨ Tester Nova ici, sans rien installer</a></main>
+<footer class="pied">Nova, créée par Coco</footer>
+<script>if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){document.getElementById("b-tel").classList.add("vert")}else{document.getElementById("b-pc").classList.add("vert")}</script>
+</body></html>

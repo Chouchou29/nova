@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil — Nova (PC)</title><link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../style.css"><script src="../config.js"></script><script src="../donnees.js"></script></head>
+<body class="pc">
+<header class="haut"><img src="../img/icon-192.png" alt=""><span class="nom">NOVA</span><nav class="menu"><a href="index.html" class=ici>Accueil</a><a href="telecharger.html">Télécharger</a><a href="aide.html">Aide</a></nav></header>
+<main>
+<span class="bandeau">Nova apprend encore</span>
+<h1>Nova, une IA qui vit sur ton ordinateur</h1>
+<p class="grand">Tu la télécharges, elle s'installe toute seule, et elle reste chez toi.</p>
+<a class="bouton vert" data-lien="installateurPC" data-compteur="pc" href="#">💻 Télécharger Nova pour Windows<small>Installation automatique</small></a>
+<div class="compteur">⬇️ Déjà <b data-total="pc">0</b> téléchargements sur PC</div>
+<a class="bouton" href="../tester/index.html">✨ Tester Nova ici<small>Sans rien installer, directement sur le site</small></a>
+<div class="cartes">
+ <div class="carte"><div class="icone">💬</div><strong>Discussion</strong>Parler avec Nova, comme par SMS.</div>
+ <div class="carte"><div class="icone">🛠️</div><strong>Travail</strong>Un assistant qui demande avant d'agir.</div>
+ <div class="carte"><div class="icone">🔮</div><strong>Voix</strong>Tu parles, Nova répond à voix haute.</div>
+</div>
+<a class="bouton gris" href="aide.html">❓ Comment installer ?</a>
+<h2>Avis <span id="moyenne"></span></h2>
+<div id="liste-avis"></div>
+<h2>Donne ton avis</h2>
+<form id="form-avis" class="avis-form">
+ <div class="choix-etoiles"><button type="button" value="1" aria-label="1 étoiles">★</button><button type="button" value="2" aria-label="2 étoiles">★</button><button type="button" value="3" aria-label="3 étoiles">★</button><button type="button" value="4" aria-label="4 étoiles">★</button><button type="button" value="5" aria-label="5 étoiles">★</button></div>
+ <input name="prenom" maxlength="30" placeholder="Ton prénom (pas obligatoire)">
+ <textarea name="texte" rows="3" maxlength="400" placeholder="Ton petit mot (400 lettres maximum)"></textarea>
+ <div class="piege" aria-hidden="true"><input name="site_web" tabindex="-1" autocomplete="off"></div>
+ <button class="bouton vert" type="submit">Envoyer mon avis</button>
+ <p id="msg-avis" class="petit"></p>
+ <p class="petit">Pas de liens. Coco peut retirer un avis méchant ou une pub.</p>
+</form>
+<p class="mode-apercu" hidden>Mode aperçu : les chiffres et les avis restent seulement dans ce navigateur.</p></main>
+<footer class="pied">Nova, créée par Coco · <a href="../telephone/index.html">Version téléphone</a> · version <span data-version></span><br>Le site sert seulement à télécharger. Nova marche sur ton appareil.</footer>
+</body></html>

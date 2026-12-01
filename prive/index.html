@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nova — Puissance des appareils (privé)</title>
+<link rel="stylesheet" href="../style.css"><script src="../config.js"></script>
+<style>
+.totaux{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0}
+.total{background:rgba(255,255,255,.08);border-radius:18px;padding:16px;text-align:center}
+.total b{display:block;font-size:34px;color:#ffd86b}
+table{width:100%;border-collapse:collapse;font-size:17px;background:rgba(255,255,255,.05);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+th{background:rgba(124,92,255,.35)}
+.exemple{background:#ff8a00;color:#1b0f00;font-weight:800;padding:10px 16px;border-radius:12px;margin:10px 0;text-align:center}
+.cle{display:flex;gap:10px} .cle input{flex:1;font-size:20px;padding:14px;border-radius:14px;border:1px solid #555;background:#111;color:#fff}
+.retirer{background:#5a2330;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer}
+@media(max-width:800px){.totaux{grid-template-columns:1fr 1fr} table{font-size:14px}}
+</style></head>
+<body><header class="haut"><img src="../img/icon-192.png" alt=""><span class="nom">NOVA</span><span class="bandeau" style="margin-left:auto">🔒 Privé — Coco seulement</span></header>
+<main>
+<h1>💪 Puissance des appareils</h1>
+<p class="petit">Seulement les PC et téléphones où la personne a dit Oui. Pas de nom, pas d'adresse, pas de fichiers : un numéro au hasard et la puissance.</p>
+<div id="zone-cle" class="cle"><input id="cle" type="password" placeholder="Ta clé secrète du tableau"><button class="bouton" style="width:auto;margin:0;padding:14px 22px;font-size:20px" id="ouvrir">Ouvrir</button></div>
+<p id="msg" class="petit"></p>
+<div id="exemple" class="exemple" hidden>EXEMPLE — données inventées pour l'aperçu. Ce ne sont pas de vrais appareils.</div>
+<div class="totaux">
+ <div class="total">Appareils<b id="t-nb">–</b><span class="petit" id="t-detail"></span></div>
+ <div class="total">Carte graphique (VRAM)<b id="t-vram">–</b></div>
+ <div class="total">RAM<b id="t-ram">–</b></div>
+ <div class="total">Disques<b id="t-disque">–</b></div>
+ <div class="total">Cœurs processeur<b id="t-coeurs">–</b></div>
+</div>
+<h2>Liste des appareils</h2>
+<table><thead><tr><th>Numéro</th><th>Type</th><th>Partage</th><th>Carte graphique</th><th>VRAM</th><th>RAM</th><th>Disque (libre)</th><th>Processeur</th><th>Installé le</th><th>Vu le</th><th></th></tr></thead><tbody id="liste"></tbody></table>
+</main>
+<script>
+var C = window.NOVA || {}, enLigne = !!(C.supabaseUrl && C.supabaseCle);
+function rpc(n, b){ return fetch(C.supabaseUrl+"/rest/v1/rpc/"+n,{method:"POST",headers:{apikey:C.supabaseCle,Authorization:"Bearer "+C.supabaseCle,"Content-Type":"application/json"},body:JSON.stringify(b)})
+  .then(function(r){ if(!r.ok) return r.json().then(function(j){throw new Error(j.message||"Erreur")}); return r.status==204?null:r.json(); }); }
+var EXEMPLE = [
+ {id:"exemple-0001-aaaa",type:"pc",partage_actif:true,part_max_pct:25,gpu:"NVIDIA GeForce RTX 3060",vram_go:12,ram_go:32,disque_total_go:1863,disque_libre_go:640,cpu:"AMD Ryzen 5 5600X",coeurs:12,installe_le:"2026-12-01T10:12:00Z",vu_le:"2026-12-01T11:40:00Z"},
+ {id:"exemple-0002-bbbb",type:"pc",partage_actif:false,part_max_pct:25,gpu:"NVIDIA GeForce GTX 1650",vram_go:4,ram_go:16,disque_total_go:476,disque_libre_go:120,cpu:"Intel Core i5-10400F",coeurs:12,installe_le:"2026-11-30T18:05:00Z",vu_le:"2026-12-01T09:02:00Z"},
+ {id:"exemple-0003-cccc",type:"pc",partage_actif:true,part_max_pct:20,gpu:"Intel UHD Graphics",vram_go:1,ram_go:8,disque_total_go:256,disque_libre_go:44,cpu:"Intel Core i3-1115G4",coeurs:4,installe_le:"2026-11-29T14:30:00Z",vu_le:"2026-11-29T14:30:00Z"},
+ {id:"exemple-0004-dddd",type:"telephone",partage_actif:true,part_max_pct:5,gpu:null,vram_go:null,ram_go:8,disque_total_go:128,disque_libre_go:52,cpu:"Qualcomm SM7325",coeurs:8,installe_le:"2026-12-01T08:20:00Z",vu_le:"2026-12-01T11:55:00Z"}];
+function go(v){ v=Number(v)||0; return v>=1000? (v/1000).toFixed(1).replace(".",",")+" To" : v.toLocaleString("fr-FR")+" Go"; }
+function d(s){ return new Date(s).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}); }
+function echap(s){ var x=document.createElement("div"); x.textContent=s==null?"":s; return x.innerHTML; }
+function afficher(l, exemple){
+  var s=function(k){return l.reduce(function(a,x){return a+(Number(x[k])||0)},0)};
+  document.getElementById("t-nb").textContent=l.length;
+  var npc=l.filter(function(x){return x.type!="telephone"}).length; document.getElementById("t-detail").textContent=npc+" PC · "+(l.length-npc)+" téléphones";
+  document.getElementById("t-vram").textContent=go(s("vram_go"));
+  document.getElementById("t-ram").textContent=go(s("ram_go"));
+  document.getElementById("t-disque").textContent=go(s("disque_total_go"));
+  document.getElementById("t-coeurs").textContent=s("coeurs");
+  document.getElementById("liste").innerHTML=l.map(function(x){
+    return "<tr><td>"+echap(String(x.id).slice(0,12))+"</td><td>"+(x.type=="telephone"?"📱":"💻")+"</td><td>"+(x.partage_actif?"🟢 "+x.part_max_pct+" %":"⚪ éteint")+"</td><td>"+echap(x.gpu||"—")+"</td><td>"+(x.vram_go==null?"—":go(x.vram_go))+"</td><td>"+go(x.ram_go)+"</td><td>"+go(x.disque_total_go)+" ("+go(x.disque_libre_go)+")</td><td>"+echap(x.cpu)+" · "+x.coeurs+"</td><td>"+d(x.installe_le)+"</td><td>"+d(x.vu_le)+"</td><td>"+(exemple?"":"<button class=retirer data-id='"+echap(x.id)+"'>Retirer</button>")+"</td></tr>";
+  }).join("") || "<tr><td colspan=11>Aucun PC pour le moment.</td></tr>";
+  document.querySelectorAll(".retirer").forEach(function(b){ b.onclick=function(){ if(confirm("Retirer ce PC de la liste ?")) rpc("nova_retirer_appareil",{p_cle:localStorage.getItem("nova_cle_tableau"),p_id:b.dataset.id}).then(charger); }; });
+}
+function charger(){
+  var cle=localStorage.getItem("nova_cle_tableau"); if(!cle) return;
+  rpc("nova_lire_appareils",{p_cle:cle}).then(function(l){ document.getElementById("zone-cle").hidden=true; afficher(l,false); })
+   .catch(function(e){ document.getElementById("msg").textContent=e.message; localStorage.removeItem("nova_cle_tableau"); });
+}
+document.getElementById("ouvrir").onclick=function(){ localStorage.setItem("nova_cle_tableau",document.getElementById("cle").value); charger(); };
+if(!enLigne || /exemple/.test(location.search)){ document.getElementById("zone-cle").hidden=true; document.getElementById("exemple").hidden=false; afficher(EXEMPLE,true); } else charger();
+</script></body></html>

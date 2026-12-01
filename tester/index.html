@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova</title><link rel="icon" href="icone.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f4f2ff;background:radial-gradient(ellipse at top,#3b2a7a,#15122e 60%,#0a0918) no-repeat;background-color:#0a0918;display:flex;flex-direction:column;font-size:19px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px}header img{width:40px;height:40px;border-radius:10px}
+header b{font-size:24px;letter-spacing:1px}header button{margin-left:auto}
+.bandeau{background:#ffd86b;color:#231a00;font-weight:700;font-size:15px;text-align:center;padding:6px}
+#fil{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:900px;width:100%;margin:0 auto}
+.bulle{max-width:82%;padding:12px 16px;border-radius:18px;line-height:1.4}
+.moi{align-self:flex-end;background:#7c5cff}.nova{align-self:flex-start;background:rgba(255,255,255,.1)}
+form{display:flex;gap:8px;padding:12px;max-width:900px;width:100%;margin:0 auto}
+input[type=text]{flex:1;min-width:0;font-size:20px;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff}
+button{font-size:18px;font-weight:700;border:0;border-radius:16px;padding:12px 18px;color:#fff;background:linear-gradient(135deg,#7c5cff,#c04cff);cursor:pointer;font-family:inherit}
+button.gris{background:#3a3658}button.rouge{background:#d6334a}
+#panneau{position:fixed;inset:0;background:rgba(6,5,15,.96);overflow-y:auto;padding:18px;display:none}
+#panneau.ouvert{display:block}.boite{max-width:700px;margin:0 auto}
+.inter{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border-radius:16px;padding:16px;margin:12px 0;font-weight:700}
+.inter input{width:60px;height:34px}
+.note{background:rgba(255,216,107,.12);border-left:6px solid #ffd86b;padding:12px 16px;border-radius:12px;margin:12px 0;font-size:17px}
+.etat{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.06);margin:10px 0}
+.voyant{width:18px;height:18px;border-radius:50%;background:#777;flex:none}.voyant.vert{background:#1fbf75}.voyant.orange{background:#ff9f1a}
+.petit{font-size:15px;opacity:.75}ul{padding-left:22px}
+</style></head>
+<body>
+<header><a href="../index.html" style="color:#ffd86b;text-decoration:none;font-weight:700">← Site</a><img src="icone.png" alt=""><b>NOVA</b><button class="gris" id="b-partage" hidden>⚙️ Partager</button></header>
+<div class="bandeau">Nova apprend encore : elle est petite et peut se tromper.</div>
+<div id="fil"><div class="bulle nova">Bonjour ! Je suis Nova, créée par Coco. Ici, c'est l'essai sur le site : je marche directement dans ton navigateur, sans serveur. Écris-moi un message.</div></div>
+<form id="f"><input type="text" id="q" maxlength="200" placeholder="Écris à Nova…" autocomplete="off"><button>Envoyer</button></form>
+
+<div id="panneau"><div class="boite">
+ <h2>💪 Partager un peu de puissance</h2>
+ <p><b>Pourquoi ?</b> Partager un tout petit peu de puissance aide Nova à apprendre et à s'améliorer.</p>
+ <p><b>Ce n'est pas obligatoire.</b> C'est éteint au départ. Si tu dis non, Nova marche pareil, en entier, sans limite. Tu peux changer d'avis quand tu veux.</p>
+ <p>Si tu allumes :</p>
+ <ul id="regles"></ul>
+ <p>On envoie à Coco seulement : <span id="ce-qu-on-envoie"></span>, et un numéro au hasard. <b>Pas de nom, pas de fichiers, pas de messages.</b></p>
+ <label class="inter">Partager la puissance de mon appareil, sans nom <input type="checkbox" id="partage"></label>
+ <label class="inter">Part maximum : <span id="part-txt"></span> <input type="range" id="part" min="1" style="width:45%"></label>
+ <div class="etat"><span class="voyant" id="voyant"></span><span id="etat-txt"></span></div>
+ <div class="note">Pour l'instant, Nova n'envoie pas encore de travail de calcul : le partage est préparé (accord, plafond, arrêt), le calcul viendra plus tard. Rien ne tourne en cachette.</div>
+ <button class="rouge" id="tout-arreter" style="width:100%;font-size:22px;padding:18px">⛔ Tout arrêter</button>
+ <p></p><button class="gris" id="fermer" style="width:100%">Retour à la discussion</button>
+</div></div>
+
+<script src="../config.js"></script>
+<script src="appareil.js"></script>
+<script src="id_appareil.js"></script>
+<script src="modele/poids.js"></script>
+<script src="nova-modele.js"></script>
+<script src="partage.js"></script>
+<script>
+var fil=document.getElementById("fil"),q=document.getElementById("q");
+function bulle(t,qui){var d=document.createElement("div");d.className="bulle "+qui;d.textContent=t;fil.appendChild(d);fil.scrollTop=fil.scrollHeight;return d;}
+var charge=NovaModele.charger("modele/");
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var t=q.value.trim();if(!t)return;q.value="";bulle(t,"moi");
+ var b=bulle("Nova réfléchit…","nova");charge.then(function(){setTimeout(function(){b.textContent=NovaModele.repondre(t);fil.scrollTop=fil.scrollHeight;},30);});};
+</script>
+</body></html>
