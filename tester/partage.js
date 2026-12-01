@@ -3,7 +3,7 @@
 (function () {
   var C = window.NOVA || {}, A = window.NovaAndroid, estPC = !!window.NOVA_PC, estTel = !!A;
   if (!estPC && !estTel) return;                       // page « Tester » du site : pas de partage
-  var type = estTel ? "telephone" : "pc", maxi = estTel ? 10 : 30, defaut = estTel ? 5 : 25;
+  var type = estTel ? "telephone" : "pc", maxi = estTel ? 3 : 5, defaut = estTel ? 2 : 5;
   var $ = function (i) { return document.getElementById(i); };
   $("b-partage").hidden = false;
   $("b-partage").onclick = function () { $("panneau").classList.add("ouvert"); maj(); };
@@ -11,12 +11,13 @@
   $("regles").innerHTML = (estTel ? [
       "Seulement quand le téléphone est <b>en charge</b> et la batterie à <b>50 % ou plus</b>.",
       "Seulement quand tu n'utilises pas Nova (appli au repos).",
-      "Très petite part : <b>10 % maximum</b> du processeur. Jamais l'écran, jamais tes données.",
+      "Très petite part : <b>3 % maximum</b> du processeur. Seulement pendant la charge. Seulement tant que l'appli est ouverte. Jamais l'écran, jamais tes données.",
       "Pause tout seul si la batterie baisse ou si tu débranches."
     ] : [
       "Priorité <b>basse</b> : ton PC passe toujours avant.",
-      "<b>30 % maximum</b> du processeur et de la carte graphique (25 % au départ).",
+      "<b>5 % maximum</b> du processeur et de la carte graphique. Priorité basse : ça ne ralentit pas ton PC.",
       "Seulement quand tu ne te sers pas du PC.",
+      "Ça s'arrête dès que tu fermes l'appli.",
       "Jamais tes fichiers, jamais tes messages."
     ]).map(function (x) { return "<li>" + x + "</li>"; }).join("");
   $("ce-qu-on-envoie").textContent = estTel ? "le processeur, la RAM et la taille du stockage" : "la carte graphique et sa mémoire, la RAM, le disque et le processeur";
