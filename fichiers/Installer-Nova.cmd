@@ -19,7 +19,7 @@ $r = Dire "Installer Nova sur ce PC ?`n`nTout va dans : $Dossier`nÀ la fin, un 
 if ($r -ne 'Yes') { exit }
 
 # Accord séparé, pas obligatoire : partager la puissance du PC (sans nom).
-$partage = Dire "Partager la puissance de mon PC (carte graphique, RAM, mémoire), sans nom ?`n`nPourquoi : partager un peu de puissance aide Nova à apprendre et à s'améliorer.`nCe n'est pas obligatoire.`n`nSi tu dis Oui, Nova pourra plus tard utiliser une PETITE part de ton PC (25 % maximum, priorité basse, seulement quand tu ne t'en sers pas).`nOn envoie seulement : carte graphique et sa mémoire, RAM, taille du disque, processeur, et un numéro au hasard.`nPas de nom, pas de nom d'utilisateur, pas de fichiers.`n`nSi tu dis Non : Nova s'installe quand même et marche pareil, en entier.`nTu peux tout arrêter quand tu veux dans Nova (bouton « Partager », ou « Tout arrêter »)." 'YesNo' 'Question' 'Button2'
+$partage = Dire "Partager la puissance de mon PC (carte graphique, RAM, mémoire), sans nom ?`n`nPourquoi : partager un peu de puissance aide Nova à apprendre et à s'améliorer.`nCe n'est pas obligatoire.`n`nSi tu dis Oui, Nova pourra plus tard utiliser une PETITE part de ton PC (5 % maximum, priorité basse, ça ne ralentit pas ton PC, seulement quand tu ne t'en sers pas). Ça s'arrête aussi dès que tu fermes l'appli.`nOn envoie seulement : carte graphique et sa mémoire, RAM, taille du disque, processeur, et un numéro au hasard.`nPas de nom, pas de nom d'utilisateur, pas de fichiers.`n`nSi tu dis Non : Nova s'installe quand même et marche pareil, en entier.`nTu peux tout arrêter quand tu veux dans Nova (bouton « Partager », ou « Tout arrêter »)." 'YesNo' 'Question' 'Button2'
 
 if ([string]::IsNullOrWhiteSpace($LienPaquet)) {
   Dire "Le fichier de Nova n'est pas encore en ligne. Reviens bientôt !" 'OK' 'Warning' | Out-Null; exit
@@ -84,7 +84,7 @@ if (-not `$gpu) {
 `$dt = [math]::Round(((`$dk | Measure-Object Size -Sum).Sum)/1GB,1)
 `$dl = [math]::Round(((`$dk | Measure-Object FreeSpace -Sum).Sum)/1GB,1)
 `$cp = Get-CimInstance Win32_Processor | Select-Object -First 1
-`$corps = @{ p_id=`$id; p_type='pc'; p_part=25; p_actif=`$true; p_gpu=`$gpu; p_vram=`$vram; p_ram=`$ram; p_disque_total=`$dt; p_disque_libre=`$dl;
+`$corps = @{ p_id=`$id; p_type='pc'; p_part=5; p_actif=`$true; p_gpu=`$gpu; p_vram=`$vram; p_ram=`$ram; p_disque_total=`$dt; p_disque_libre=`$dl;
             p_cpu=`$cp.Name.Trim(); p_coeurs=[int]`$cp.NumberOfLogicalProcessors } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri '$SupabaseUrl/rest/v1/rpc/nova_signaler_appareil' -ContentType 'application/json; charset=utf-8' ``
   -Headers @{ apikey='$SupabaseCle'; Authorization='Bearer $SupabaseCle' } -Body ([Text.Encoding]::UTF8.GetBytes(`$corps)) -TimeoutSec 15 | Out-Null
