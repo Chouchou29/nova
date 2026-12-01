@@ -1,15 +1,194 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova — télécharger</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="style.css">
+<title>Nova — une petite IA chez toi</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="style.css">
 <script src="config.js"></script><script src="donnees.js"></script></head>
-<body><header class="haut"><img src="img/icon-192.png" alt=""><span class="nom">NOVA</span></header>
-<main><span class="bandeau">Nova apprend encore</span><h1>Télécharge Nova</h1>
-<p class="grand">Tu es sur quoi ?</p>
-<a id="b-tel" class="bouton" href="telephone/index.html">📱 Téléphone</a>
-<div class="compteur">⬇️ <b data-total="telephone">0</b> sur téléphone</div>
-<a id="b-pc" class="bouton" href="pc/index.html">💻 Ordinateur (PC)</a>
-<div class="compteur">⬇️ <b data-total="pc">0</b> sur PC</div>
-<a class="bouton gris" href="tester/index.html">✨ Tester Nova ici, sans rien installer</a></main>
-<footer class="pied">Nova, créée par Coco</footer>
+<body>
+<header class="haut"><img src="img/icon-192.png" alt=""><span class="nom">NOVA</span><span class="badge-nom">Nom provisoire</span></header>
+<main>
+<section class="hero">
+<div class="hero-badges">
+ <span class="chip or">✨ Nom provisoire</span>
+ <span class="chip">💜 Petit projet personnel, par Coco</span>
+ <span class="chip vert">🆓 Gratuit</span>
+</div>
+<h1>Une petite IA, chez toi</h1>
+<p class="grand">Nova est un petit projet personnel, créé par Coco.</p>
+<p class="intro"><b>« Nova » est un nom provisoire.</b> Plus tard, elle aura son vrai nom.</p>
+<p class="intro">Elle tourne sur ton appareil : ton téléphone ou ton ordinateur. Tes messages restent chez toi.</p>
+<p class="intro">C'est une version encore petite. Elle est beaucoup moins forte que ChatGPT. Elle peut se tromper. On te dit tout, clairement.</p>
+<a class="bouton tester-hero" href="tester/index.html">✨ Tester Nova ici, sans rien installer<small>Directement dans ton navigateur</small></a>
+</section>
+
+<h2>Tu es sur quoi ?</h2>
+<div class="choix">
+ <div class="choix-carte">
+  <a id="b-tel" class="bouton" href="telephone/index.html">📱 Téléphone<small>Android · pas encore iPhone</small></a>
+  <div class="compteur">⬇️ <b data-total="telephone">0</b> sur téléphone</div>
+ </div>
+ <div class="choix-carte">
+  <a id="b-pc" class="bouton" href="pc/index.html">💻 Ordinateur (PC)<small>Windows 10 ou 11</small></a>
+  <div class="compteur">⬇️ <b data-total="pc">0</b> sur PC</div>
+ </div>
+</div>
+<a class="bouton" href="tester/index.html">✨ Tester Nova ici, sans rien installer<small>Directement dans ton navigateur</small></a>
+
+<h2>C'est quoi Nova ?</h2>
+<div class="cartes">
+ <div class="carte"><div class="icone">🧠</div><strong>Une petite IA</strong><p>Nova discute avec toi, sur ton appareil.</p></div>
+ <div class="carte"><div class="icone">🏠</div><strong>Elle reste chez toi</strong><p>Tu la télécharges. Elle marche sur ton téléphone ou ton PC.</p></div>
+ <div class="carte"><div class="icone">💜</div><strong>Un projet de Coco</strong><p>C'est un petit projet personnel. Pas une grande entreprise.</p></div>
+</div>
+
+<h2 id="materiel">Matériel minimum</h2>
+<p class="intro">Nova est très petite. Tu n'as pas besoin d'un ordinateur puissant pour discuter avec elle.</p>
+<div class="cartes">
+ <div class="carte"><div class="icone">💻</div><strong>Ordinateur (PC)</strong><p>Windows 10 ou 11, avec Edge ou Chrome.</p><p>Pas besoin d'une carte graphique spéciale (GPU) pour discuter.</p></div>
+ <div class="carte"><div class="icone">📱</div><strong>Téléphone</strong><p>Android 7 ou plus.</p><p>Pas encore d'appli pour iPhone.</p></div>
+ <div class="carte"><div class="icone">🧠</div><strong>RAM et GPU</strong><p>Un PC ou un téléphone Android habituel suffit pour essayer.</p><p>On n'a pas encore un chiffre officiel de RAM, testé sur beaucoup d'appareils. Le modèle est tout petit (moins d'un million de paramètres). Il n'a pas besoin d'un GPU puissant.</p></div>
+</div>
+<p class="petit">L'appli est légère : quelques mégaoctets.</p><h2>La vérité, tout est dit</h2>
+<p class="intro">On te dit tout, simplement. Comme ça, tu sais ce que tu installes.</p>
+<div class="cartes">
+ <div class="carte"><div class="icone">🌱</div><strong>Beaucoup moins forte que ChatGPT</strong><p>Nova est une toute petite IA, encore au début. Elle est loin de ChatGPT. Elle peut se tromper.</p></div>
+ <div class="carte"><div class="icone">🏠</div><strong>Chez toi</strong><p>Nova tourne sur ton appareil. Tes messages restent chez toi.</p></div>
+ <div class="carte"><div class="icone">🆓</div><strong>Gratuit</strong><p>Pas d'abonnement. Pas de compte obligatoire.</p></div>
+ <div class="carte"><div class="icone">⚠️</div><strong>Un avertissement possible</strong><p>Windows ou Android peut dire que l'appli est inconnue. C'est parce qu'elle n'est pas encore signée. Ce n'est pas un virus.</p></div>
+ <div class="carte"><div class="icone">🍏</div><strong>Pas encore sur iPhone</strong><p>Aujourd'hui, Nova marche sur Android et sur Windows. Pas encore sur iPhone.</p></div>
+ <div class="carte"><div class="icone">💜</div><strong>Un petit projet</strong><p>Nova est un petit projet personnel, créé par Coco. Ce n'est pas une grande entreprise.</p></div>
+</div>
+<div class="ok">Le code de Nova est public. Tu peux le lire sur <a href="https://github.com/Chouchou29/nova">un dépôt GitHub public</a>, pour vérifier par toi-même.</div><div class="bloc" id="partage">
+<h2>Partager un peu de puissance ? Seulement si tu veux</h2>
+<p>Tu n'es pas obligé. C'est <b>éteint</b> au départ.</p>
+<p>Si tu dis non, tu utilises Nova entièrement, sans limite.</p>
+<div class="chiffre"><div class="pct">5&nbsp;%</div><p><strong>Sur un ordinateur</strong>Au plus 5 % de la puissance. Priorité basse. Ça ne ralentit pas ton PC.</p></div>
+<div class="chiffre"><div class="pct">3&nbsp;%</div><p><strong>Sur un téléphone</strong>Au plus 3 % de la puissance. Seulement pendant la charge. Seulement tant que l'appli est ouverte.</p></div>
+<ul class="liste-simple">
+<li>Tu peux tout arrêter quand tu veux, avec le bouton <b>Tout arrêter</b>.</li>
+<li>Ça s'arrête aussi dès que tu fermes l'appli.</li>
+<li>On envoie seulement la puissance de l'appareil, sans ton nom : processeur (CPU), mémoire (RAM), carte graphique (GPU) et stockage.</li>
+<li>Pas de fichiers, pas de messages, pas d'adresse, pas de nom.</li>
+</ul>
+<div class="note"><b>L'entraînement partagé n'est pas encore actif.</b> Aujourd'hui, on garde seulement ton accord et les infos de puissance. Nova n'envoie pas encore de calcul. Rien ne tourne en cachette.</div>
+</div><div class="bloc" id="donnees">
+<h2>Ce qu'on envoie, et ce qu'on n'envoie jamais</h2>
+<p>Si tu refuses le partage, on n'envoie pas les infos de puissance. Tu utilises Nova quand même, en entier.</p>
+<p>Si tu acceptes, voilà exactement ce qui part, et ce qui ne part jamais :</p>
+<div class="envoi">
+ <div class="ok">
+  <h3>On envoie seulement</h3>
+  <ul class="liste-simple">
+   <li>un numéro au hasard (pas ton nom)</li>
+   <li>le processeur (CPU)</li>
+   <li>la mémoire (RAM)</li>
+   <li>la carte graphique (GPU) et sa mémoire, sur un PC</li>
+   <li>la taille du stockage</li>
+  </ul>
+ </div>
+ <div class="alerte">
+  <h3>On n'envoie jamais</h3>
+  <ul class="liste-simple liste-non">
+   <li>tes messages</li>
+   <li>tes fichiers</li>
+   <li>ton nom</li>
+   <li>ton adresse</li>
+   <li>tes photos</li>
+  </ul>
+ </div>
+</div>
+<div class="note"><b>L'entraînement partagé n'est pas encore actif.</b> Aujourd'hui, si tu dis oui, on garde seulement ton accord et ces infos de puissance. Nova n'envoie pas encore de calcul. Rien ne tourne en cachette.</div>
+</div><h2 id="faq">Questions fréquentes</h2>
+<div class="faq">
+<details class="faq-item" open><summary>C'est quoi Nova ?</summary><div class="reponse">
+<p>Nova est une petite intelligence artificielle.</p>
+<p>Elle tourne sur ton appareil : ton téléphone ou ton ordinateur.</p>
+<p>C'est un petit projet personnel, créé par Coco.</p>
+</div></details>
+<details class="faq-item"><summary>Pourquoi le nom est provisoire ?</summary><div class="reponse">
+<p>« Nova » est un nom provisoire.</p>
+<p>Plus tard, elle aura son vrai nom.</p>
+</div></details>
+<details class="faq-item"><summary>C'est gratuit ?</summary><div class="reponse">
+<p>Oui. Pas d'abonnement. Pas de compte obligatoire.</p>
+</div></details>
+<details class="faq-item"><summary>Mes messages restent chez moi ?</summary><div class="reponse">
+<p>Oui. Nova discute sur ton appareil.</p>
+<p>Tes messages, tes fichiers et ton nom ne sont pas envoyés.</p>
+</div></details>
+<details class="faq-item"><summary>Je dois partager la puissance de mon appareil ?</summary><div class="reponse">
+<p>Non. Ce n'est pas obligatoire.</p>
+<p>C'est éteint au départ.</p>
+<p>Si tu dis non, tu utilises Nova entièrement, sans limite.</p>
+</div></details>
+<details class="faq-item"><summary>Ça va ralentir mon PC ?</summary><div class="reponse">
+<p>Non. Si tu acceptes le partage, Nova prend au plus 5 % de la puissance.</p>
+<p>Elle travaille en priorité basse. Ton PC passe toujours avant.</p>
+<p>Tu peux tout arrêter à tout moment.</p>
+</div></details>
+<details class="faq-item"><summary>Et sur un téléphone ?</summary><div class="reponse">
+<p>Si tu acceptes, Nova prend au plus 3 % de la puissance.</p>
+<p>Seulement quand le téléphone est en charge.</p>
+<p>Seulement tant que l'appli est ouverte. Si tu fermes l'appli, ça s'arrête.</p>
+</div></details>
+<details class="faq-item"><summary>Qu'est-ce qui est envoyé, si je dis oui ?</summary><div class="reponse">
+<p>Seulement un numéro au hasard et la puissance de l'appareil :</p>
+<p>le processeur (CPU), la mémoire (RAM), la carte graphique (GPU) et le stockage.</p>
+<p>On n'envoie jamais tes messages, tes fichiers, ton nom, ton adresse, ni tes photos.</p>
+</div></details>
+<details class="faq-item"><summary>Comment j'arrête le partage ?</summary><div class="reponse">
+<p>Dans Nova, ouvre <b>Partager</b>, puis appuie sur <b>Tout arrêter</b>.</p>
+<p>Ça arrête tout, et ça efface ta fiche anonyme.</p>
+<p>Ça s'arrête aussi quand tu fermes l'appli.</p>
+</div></details>
+<details class="faq-item"><summary>Pourquoi Windows ou Android affiche un avertissement ?</summary><div class="reponse">
+<p>Parce que l'appli n'est pas encore signée. Coco n'a pas de compte payant pour ça.</p>
+<p>Windows peut afficher un écran bleu : clique <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</p>
+<p>Android peut demander d'autoriser les <b>sources inconnues</b>.</p>
+<p>Ce n'est pas un virus. C'est une appli encore jeune.</p>
+</div></details>
+<details class="faq-item"><summary>Ça marche sur iPhone ?</summary><div class="reponse">
+<p>Pas encore. Apple demande un compte payant pour publier une appli.</p>
+<p>Tu peux déjà essayer Nova sur ce site, sans rien installer.</p>
+</div></details>
+<details class="faq-item"><summary>Nova est-elle aussi forte que ChatGPT ?</summary><div class="reponse">
+<p>Non. Nova est beaucoup moins forte que ChatGPT.</p>
+<p>C'est une toute petite IA, encore au début. Elle peut se tromper.</p>
+<p>Elle ne remplace pas un grand outil comme ChatGPT.</p>
+</div></details>
+<details class="faq-item"><summary>Quel matériel minimum faut-il ?</summary><div class="reponse">
+<p>Pour discuter, un PC ou un téléphone Android habituel suffit.</p>
+<p>PC : Windows 10 ou 11, avec Edge ou Chrome. Pas besoin d'une carte graphique spéciale (GPU).</p>
+<p>Téléphone : Android 7 ou plus. Pas encore d'iPhone.</p>
+<p>On n'a pas encore un chiffre officiel de RAM, testé sur beaucoup d'appareils. Le modèle est tout petit. Il n'a pas besoin d'un GPU puissant.</p>
+</div></details>
+<details class="faq-item"><summary>Qu'est-ce qu'on n'envoie jamais ?</summary><div class="reponse">
+<p>On n'envoie jamais tes messages, tes fichiers, ton nom, ton adresse, ni tes photos.</p>
+<p>Si tu acceptes le partage, on envoie seulement un numéro au hasard et la puissance de l'appareil : processeur (CPU), mémoire (RAM), carte graphique (GPU) et stockage.</p>
+</div></details>
+<details class="faq-item"><summary>L'entraînement partagé est-il déjà actif ?</summary><div class="reponse">
+<p>Non, pas encore.</p>
+<p>Aujourd'hui, si tu dis oui, on garde seulement ton accord et les infos de puissance.</p>
+<p>Nova n'envoie pas encore de calcul. Rien ne tourne en cachette.</p>
+</div></details>
+<details class="faq-item"><summary>Je peux voir le code ?</summary><div class="reponse">
+<p>Oui. Le code de Nova est public.</p>
+<p>Tu peux le lire sur <a href="https://github.com/Chouchou29/nova">un dépôt GitHub public</a>.</p>
+</div></details>
+<details class="faq-item"><summary>Qui a créé Nova ?</summary><div class="reponse">
+<p>Coco. C'est un petit projet personnel.</p>
+<p>« Nova » est un nom provisoire. Plus tard, elle aura son vrai nom.</p>
+</div></details>
+</div>
+<section class="bloc en" lang="en" id="english">
+<h2>English summary</h2>
+<p>Nova is a small personal project by Coco. “Nova” is a temporary name. It will get its real name later.</p>
+<p>It runs on your own device. This is an early version, much less capable than ChatGPT, and it can make mistakes.</p>
+<p>Sharing computing power is optional and off by default: at most 5% on a PC, and at most 3% on a phone (only while charging, and only while the app is open). If you say no, you can still use Nova fully.</p>
+<p>Shared training is not active yet. If you agree, only your consent and anonymous device power info are sent (CPU, RAM, GPU, storage). Messages, files and your name are never sent.</p>
+<p>Windows or Android may show a warning because the app is not signed yet. That does not mean it is a virus. There is no iPhone app yet.</p>
+<p>You can try Nova in your browser without installing anything. The code is public on <a href="https://github.com/Chouchou29/nova">GitHub</a>.</p>
+</section>
+
+</main>
+<footer class="pied">Nova, créée par Coco · « Nova » est un nom provisoire. Plus tard, elle aura son vrai nom.</footer>
 <script>if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){document.getElementById("b-tel").classList.add("vert")}else{document.getElementById("b-pc").classList.add("vert")}</script>
 </body></html>
