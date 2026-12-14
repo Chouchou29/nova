@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Ile de Sozavi</title>
+<title>Ile Minecraft - Sozavi</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#7ec8f0;font-family:system-ui,Arial,sans-serif;touch-action:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#8ec5ff;font-family:system-ui,Arial,sans-serif;touch-action:none}
   #app{position:fixed;inset:0}
-  .hud{position:fixed;inset:0;pointer-events:none}
-  #joy{position:absolute;left:18px;bottom:26px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);pointer-events:auto}
-  #knob{position:absolute;left:35px;top:35px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.75)}
-  #jump{position:absolute;right:26px;bottom:34px;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:15px;pointer-events:auto}
-  #title{position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);font-weight:700;letter-spacing:.5px}
-  #hint{position:absolute;top:44px;left:0;right:0;text-align:center;color:#fff;opacity:.85;font-size:12px}
-  #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,16,24,.55);backdrop-filter:blur(3px);z-index:9}
-  #start button{background:linear-gradient(135deg,#ffd400,#00e676);border:0;border-radius:999px;padding:18px 44px;font-size:20px;font-weight:800;color:#12210f}
+  .hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+  #joy{position:absolute;left:18px;bottom:26px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);pointer-events:auto}
+  #knob{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.8)}
+  #jump{position:absolute;right:24px;bottom:34px;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:800;font-size:14px;pointer-events:auto}
+  #title{position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.45);letter-spacing:.5px}
+  #hint{position:absolute;top:40px;left:0;right:0;text-align:center;color:#fff;opacity:.9;font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(6,14,22,.6);z-index:9}
+  #start h1{color:#fff;font-size:22px;margin:0;text-align:center}
+  #start button{background:linear-gradient(135deg,#ffd400,#00e676);border:0;border-radius:12px;padding:18px 46px;font-size:20px;font-weight:900;color:#12210f}
+  #load{color:#fff;opacity:.85;font-size:13px}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:150px;background:#b3261e;color:#fff;padding:10px 12px;border-radius:10px;font-size:12px;z-index:20;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -23,14 +26,22 @@
   <div id="joy"><div id="knob"></div></div>
   <button id="jump">SAUTER</button>
   <div id="title">ILE DE SOZAVI</div>
-  <div id="hint">glisse a droite pour regarder</div>
+  <div id="hint">joystick a gauche, glisse a droite pour regarder</div>
 </div>
-<div id="start"><button id="go">JOUER</button></div>
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+<div id="start">
+  <h1>Ile et village</h1>
+  <div id="load">chargement...</div>
+  <button id="go">JOUER</button>
+</div>
+<div id="err"></div>
+<script>
+window.addEventListener('error', function(e){
+  var d = document.getElementById('err');
+  if (d){ d.style.display = 'block'; d.textContent = 'Erreur : ' + (e.message || e.type); }
+});
 </script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
 const app = document.getElementById('app');
 const renderer = new THREE.WebGLRenderer({ antialias:true });
@@ -39,204 +50,236 @@ renderer.setSize(innerWidth, innerHeight);
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xbfe6ff, 60, 190);
+scene.background = new THREE.Color(0x9fd3ff);
+scene.fog = new THREE.Fog(0xbfe6ff, 70, 210);
 
-const camera = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 500);
+const camera = new THREE.PerspectiveCamera(74, innerWidth/innerHeight, 0.1, 500);
 
-const hemi = new THREE.HemisphereLight(0xdff3ff, 0x2b4a2b, 1.05);
-scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff2cc, 1.5);
-sun.position.set(40, 70, 25);
+scene.add(new THREE.HemisphereLight(0xeaf6ff, 0x3b5a2b, 1.0));
+const sun = new THREE.DirectionalLight(0xfff4d6, 1.35);
+sun.position.set(35, 80, 20);
 scene.add(sun);
 
-// sky dome
-const skyGeo = new THREE.SphereGeometry(260, 32, 16);
-const skyMat = new THREE.ShaderMaterial({
-  side: THREE.BackSide,
-  uniforms: { top:{value:new THREE.Color(0x3aa0e0)}, bottom:{value:new THREE.Color(0xdff1ff)} },
-  vertexShader: 'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-  fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying float h; void main(){ gl_FragColor = vec4(mix(bottom, top, clamp(h*1.2+0.15,0.0,1.0)),1.0); }'
-});
-scene.add(new THREE.Mesh(skyGeo, skyMat));
+function tex(draw){
+  const c = document.createElement('canvas');
+  c.width = 16; c.height = 16;
+  const g = c.getContext('2d');
+  draw(g);
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.NearestFilter;
+  t.minFilter = THREE.NearestFilter;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+function noise(g, base, dots, n){
+  g.fillStyle = base; g.fillRect(0,0,16,16);
+  for (let i=0;i<n;i++){
+    g.fillStyle = dots[Math.floor(Math.random()*dots.length)];
+    g.fillRect(Math.floor(Math.random()*16), Math.floor(Math.random()*16), 1, 1);
+  }
+}
+const TEX = {
+  grassTop: tex(g=>noise(g,'#7cbd50',['#6fae46','#89c95c','#5f9c3c'],90)),
+  grassSide: tex(g=>{ noise(g,'#8b6b4a',['#7a5c3e','#9a7752'],70); g.fillStyle='#6fae46'; g.fillRect(0,0,16,4); }),
+  dirt: tex(g=>noise(g,'#8b6b4a',['#7a5c3e','#9a7752','#6b4f34'],110)),
+  sand: tex(g=>noise(g,'#e6d6a8',['#dccb99','#efdfb4'],80)),
+  planks: tex(g=>{ noise(g,'#b58b57',['#a87f4d','#c19763'],60); g.fillStyle='#8f6a3f'; for(let y=0;y<16;y+=4){ g.fillRect(0,y,16,1); } }),
+  cobble: tex(g=>{ g.fillStyle='#8f8f8f'; g.fillRect(0,0,16,16); const c=['#7a7a7a','#a2a2a2','#6d6d6d']; for(let i=0;i<22;i++){ g.fillStyle=c[i%3]; g.fillRect(Math.floor(Math.random()*13), Math.floor(Math.random()*13), 3,3);} }),
+  roof: tex(g=>{ noise(g,'#5e3f24',['#533722','#6b4a2b'],70); g.fillStyle='#432c18'; for(let x=0;x<16;x+=5) g.fillRect(x,0,1,16); }),
+  leaves: tex(g=>noise(g,'#3f8f38',['#347a2e','#4fa544','#2b6b26'],130)),
+  water: tex(g=>noise(g,'#2f7fd0',['#3a8fdd','#2a71bd'],60))
+};
 
-function hash(x, z){
+const mats = {
+  grassTop: new THREE.MeshLambertMaterial({ map:TEX.grassTop }),
+  grassSide: new THREE.MeshLambertMaterial({ map:TEX.grassSide }),
+  dirt: new THREE.MeshLambertMaterial({ map:TEX.dirt }),
+  sand: new THREE.MeshLambertMaterial({ map:TEX.sand }),
+  planks: new THREE.MeshLambertMaterial({ map:TEX.planks }),
+  cobble: new THREE.MeshLambertMaterial({ map:TEX.cobble }),
+  roof: new THREE.MeshLambertMaterial({ map:TEX.roof }),
+  leaves: new THREE.MeshLambertMaterial({ map:TEX.leaves })
+};
+
+function hash(x,z){
   const n = Math.sin(x*127.1 + z*311.7) * 43758.5453;
   return n - Math.floor(n);
 }
 
-const R = 17;
-function heightAt(x, z){
+const R = 18;
+function heightAt(x,z){
   const d = Math.sqrt(x*x + z*z);
-  if (d > R) return -2;
-  let h = 2.4 + Math.sin(x*0.32)*0.55 + Math.cos(z*0.29)*0.55 + hash(x,z)*0.5;
-  if (d > R-3.2) h -= 1.1;
-  if (d < 5.5) h += 1.1;
+  if (d > R) return -3;
+  let h = 2 + Math.sin(x*0.28)*0.5 + Math.cos(z*0.31)*0.5 + hash(x,z)*0.6;
+  if (d > R-3) h -= 1.2;
+  if (d < 6) h += 1.0;
   return Math.max(1, Math.round(h));
 }
 
-// ground columns
-const colGeo = new THREE.BoxGeometry(1, 1, 1);
-const dirtMat = new THREE.MeshLambertMaterial({ color:0x7a5230 });
-const grassMat = new THREE.MeshLambertMaterial({ color:0x5fae4a });
-const sandMat = new THREE.MeshLambertMaterial({ color:0xe3d3a1 });
-
-const dirtInst = [], grassInst = [], sandInst = [];
+const box = new THREE.BoxGeometry(1,1,1);
 const dummy = new THREE.Object3D();
-const dummyS = new THREE.Object3D();
+const groups = { grass:[], dirt:[], sand:[] };
 
 for (let x=-R; x<=R; x++){
   for (let z=-R; z<=R; z++){
     const h = heightAt(x,z);
     if (h < 0) continue;
     const d = Math.sqrt(x*x+z*z);
-    const isBeach = h <= 2 && d > R-4;
+    const beach = h <= 2 && d > R-4;
     dummy.position.set(x, h/2 - 0.5, z);
     dummy.scale.set(1, h, 1);
     dummy.updateMatrix();
-    (isBeach ? sandInst : dirtInst).push(dummy.matrix.clone());
-    dummyS.position.set(x, h + 0.05, z);
-    dummyS.scale.set(1, 0.2, 1);
-    dummyS.updateMatrix();
-    (isBeach ? sandInst : grassInst).push(dummyS.matrix.clone());
+    (beach ? groups.sand : groups.dirt).push(dummy.matrix.clone());
+    dummy.position.set(x, h - 0.05, z);
+    dummy.scale.set(1, 0.3, 1);
+    dummy.updateMatrix();
+    (beach ? groups.sand : groups.grass).push(dummy.matrix.clone());
   }
 }
-
-function makeInstanced(mat, mats){
-  const m = new THREE.InstancedMesh(colGeo, mat, mats.length);
-  mats.forEach((mm,i)=>m.setMatrixAt(i, mm));
+function addInstanced(mat, list){
+  if (!list.length) return;
+  const m = new THREE.InstancedMesh(box, mat, list.length);
+  list.forEach((mm,i)=>m.setMatrixAt(i,mm));
   m.instanceMatrix.needsUpdate = true;
   scene.add(m);
-  return m;
 }
-makeInstanced(dirtMat, dirtInst);
-makeInstanced(sandMat, sandInst);
-makeInstanced(grassMat, grassInst);
+addInstanced(mats.dirt, groups.dirt);
+addInstanced(mats.sand, groups.sand);
+addInstanced(mats.grassTop, groups.grass);
 
-// water
-const waterGeo = new THREE.PlaneGeometry(320, 320, 120, 120);
+const waterGeo = new THREE.PlaneGeometry(340,340,110,110);
 waterGeo.rotateX(-Math.PI/2);
 const waterMat = new THREE.ShaderMaterial({
   transparent:true,
-  uniforms:{ t:{value:0}, deep:{value:new THREE.Color(0x0d5f8c)}, light:{value:new THREE.Color(0x5fd2ff)} },
+  uniforms:{ t:{value:0} },
   vertexShader:[
     'uniform float t; varying float vh; varying vec2 vp;',
-    'void main(){',
-    '  vec3 p = position;',
-    '  float w = sin(p.x*0.35 + t*1.6)*0.28 + sin(p.z*0.42 - t*1.1)*0.22 + sin((p.x+p.z)*0.18 + t*0.7)*0.18;',
-    '  p.y += w; vh = w; vp = p.xz;',
-    '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0);',
-    '}'
+    'void main(){ vec3 p = position;',
+    ' float w = sin(p.x*0.4+t*1.5)*0.22 + sin(p.z*0.33-t*1.2)*0.18 + sin((p.x+p.z)*0.2+t*0.8)*0.14;',
+    ' p.y += w; vh = w; vp = p.xz;',
+    ' gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }'
   ].join('\n'),
   fragmentShader:[
-    'uniform vec3 deep; uniform vec3 light; uniform float t; varying float vh; varying vec2 vp;',
-    'void main(){',
-    '  float f = clamp(vh*0.9 + 0.5, 0.0, 1.0);',
-    '  float shimmer = 0.5 + 0.5*sin(vp.x*1.7 + vp.y*1.3 + t*2.2);',
-    '  vec3 c = mix(deep, light, f*0.75 + shimmer*0.18);',
-    '  gl_FragColor = vec4(c, 0.80);',
-    '}'
+    'uniform float t; varying float vh; varying vec2 vp;',
+    'void main(){ float f = clamp(vh*1.1+0.5,0.0,1.0);',
+    ' float s = 0.5+0.5*sin(vp.x*1.9+vp.y*1.4+t*2.4);',
+    ' vec3 c = mix(vec3(0.13,0.42,0.72), vec3(0.36,0.70,0.95), f*0.7+s*0.2);',
+    ' gl_FragColor = vec4(c, 0.82); }'
   ].join('\n')
 });
 const water = new THREE.Mesh(waterGeo, waterMat);
-water.position.y = 2.05;
+water.position.y = 1.65;
 scene.add(water);
 
-// village
-const woodMat = new THREE.MeshLambertMaterial({ color:0xb07a45 });
-const roofMat = new THREE.MeshLambertMaterial({ color:0xa63b2e });
-const doorMat = new THREE.MeshLambertMaterial({ color:0x4a2f1c });
-const leafMat = new THREE.MeshLambertMaterial({ color:0x2f8f45 });
-const trunkMat = new THREE.MeshLambertMaterial({ color:0x6b4a2b });
+function block(x,y,z,mat,sx,sy,sz){
+  const m = new THREE.Mesh(box, mat);
+  m.position.set(x, y, z);
+  m.scale.set(sx||1, sy||1, sz||1);
+  scene.add(m);
+  return m;
+}
 
-function house(x, z, rot){
+function house(x, z, rotY){
   const g = new THREE.Group();
   const base = heightAt(Math.round(x), Math.round(z));
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.6, 3.2), woodMat);
-  wall.position.y = base + 1.3;
-  g.add(wall);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.7, 4), roofMat);
-  roof.position.y = base + 3.45;
-  roof.rotation.y = Math.PI/4;
-  g.add(roof);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.6, 0.16), doorMat);
-  door.position.set(0, base + 0.8, 1.62);
-  g.add(door);
+  const w = 4, dp = 4, hgt = 3;
+  const g2 = new THREE.Group();
+  const cob = new THREE.Mesh(box, mats.cobble); cob.position.set(0, base+0.25, 0); cob.scale.set(w+0.6,0.5,dp+0.6); g2.add(cob);
+  const walls = new THREE.Mesh(box, mats.planks); walls.position.set(0, base+1.75, 0); walls.scale.set(w,hgt,dp); g2.add(walls);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(3.6, 2.2, 4), mats.roof); roof.position.set(0, base+4.1, 0); roof.rotation.y = Math.PI/4; g2.add(roof);
+  const door = new THREE.Mesh(box, mats.roof); door.position.set(0, base+0.9, dp/2+0.06); door.scale.set(1,1.8,0.14); g2.add(door);
+  const win1 = new THREE.Mesh(box, mats.cobble); win1.position.set(-1.2, base+2.1, dp/2+0.05); win1.scale.set(0.8,0.8,0.1); g2.add(win1);
+  const win2 = new THREE.Mesh(box, mats.cobble); win2.position.set(1.2, base+2.1, dp/2+0.05); win2.scale.set(0.8,0.8,0.1); g2.add(win2);
+  g.add(g2);
   g.position.set(x, 0, z);
-  g.rotation.y = rot || 0;
+  g.rotation.y = rotY || 0;
   scene.add(g);
 }
 
-[[9,2,0],[-8,6,0.6],[3,-10,1.2],[-4,-7,-0.5],[10,-6,2.1]].forEach(h=>house(h[0],h[1],h[2]));
+[[10,3,0],[-9,7,0.7],[4,-11,1.4],[-5,-8,-0.6],[11,-7,2.2],[-12,-2,1.0]].forEach(h=>house(h[0],h[1],h[2]));
 
-function tree(x, z){
+function tree(x,z){
   const base = heightAt(Math.round(x), Math.round(z));
-  const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.7, 3.2, 0.7), trunkMat);
-  trunk.position.set(x, base + 1.6, z);
-  scene.add(trunk);
-  const leaves = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.6), leafMat);
-  leaves.position.set(x, base + 3.9, z);
-  scene.add(leaves);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.4, 1.7), leafMat);
-  top.position.set(x, base + 5.2, z);
-  scene.add(top);
+  const trunk = new THREE.Mesh(box, mats.roof); trunk.position.set(x, base+1.8, z); trunk.scale.set(0.8,3.6,0.8); scene.add(trunk);
+  const l1 = new THREE.Mesh(box, mats.leaves); l1.position.set(x, base+4.3, z); l1.scale.set(3,2.4,3); scene.add(l1);
+  const l2 = new THREE.Mesh(box, mats.leaves); l2.position.set(x, base+5.6, z); l2.scale.set(1.8,1.4,1.8); scene.add(l2);
 }
-[[-12,0],[6,8],[-2,9],[12,5],[-9,-3],[0,-13],[7,-2],[-13,-8]].forEach(t=>tree(t[0],t[1]));
+[[-14,1],[7,9],[-3,10],[13,6],[-10,-4],[1,-14],[8,-3],[-15,-9],[15,-1]].forEach(t=>tree(t[0],t[1]));
 
-// player
-const player = { x:0, z:0, y:0, vy:0, yaw:0, pitch:-0.08, onGround:true };
-player.y = heightAt(0,0) + 1.7;
+// villageois
+function makeVillager(){
+  const g = new THREE.Group();
+  const skin = new THREE.MeshLambertMaterial({ color:0xc9a27a });
+  const robe = new THREE.MeshLambertMaterial({ color:0x6b4a2b });
+  const dark = new THREE.MeshLambertMaterial({ color:0x3b2b1b });
+  const body = new THREE.Mesh(box, robe); body.position.y = 0.95; body.scale.set(0.62,1.1,0.4); g.add(body);
+  const head = new THREE.Mesh(box, skin); head.position.y = 1.72; head.scale.set(0.52,0.52,0.52); g.add(head);
+  const nose = new THREE.Mesh(box, skin); nose.position.set(0,1.68,0.32); nose.scale.set(0.14,0.24,0.16); g.add(nose);
+  const armL = new THREE.Mesh(box, robe); armL.position.set(-0.44,1.05,0); armL.scale.set(0.2,0.9,0.24); g.add(armL);
+  const armR = new THREE.Mesh(box, robe); armR.position.set(0.44,1.05,0); armR.scale.set(0.2,0.9,0.24); g.add(armR);
+  const legL = new THREE.Mesh(box, dark); legL.position.set(-0.16,0.35,0); legL.scale.set(0.24,0.7,0.26); g.add(legL);
+  const legR = new THREE.Mesh(box, dark); legR.position.set(0.16,0.35,0); legR.scale.set(0.24,0.7,0.26); g.add(legR);
+  g.userData = { armL, armR, legL, legR };
+  scene.add(g);
+  return g;
+}
+const villager = makeVillager();
+const path = [[6,2],[-6,4],[-9,-4],[-2,-8],[5,-6],[10,-2]];
+let pathIndex = 0;
+villager.position.set(path[0][0], heightAt(path[0][0], path[0][1]) + 0.7, path[0][1]);
+
+// joueur
+const player = { x:0, z:0, y:0, vy:0, yaw:0, pitch:-0.05, onGround:true };
+const EYE = 1.65;
+player.y = heightAt(0,0) + EYE;
 
 const keys = {};
-addEventListener('keydown', e=>keys[e.key.toLowerCase()] = true);
-addEventListener('keyup', e=>keys[e.key.toLowerCase()] = false);
+addEventListener('keydown', e=>{ keys[e.key.toLowerCase()] = true; });
+addEventListener('keyup', e=>{ keys[e.key.toLowerCase()] = false; });
 
-// touch look
 let lookId = null, lastX = 0, lastY = 0;
-renderer.domElement.addEventListener('pointerdown', e=>{
-  if (e.clientX < innerWidth*0.4 && e.clientY > innerHeight*0.55) return;
+const canvas = renderer.domElement;
+canvas.addEventListener('pointerdown', e=>{
+  if (e.clientX < innerWidth*0.42 && e.clientY > innerHeight*0.5) return;
   lookId = e.pointerId; lastX = e.clientX; lastY = e.clientY;
 });
-renderer.domElement.addEventListener('pointermove', e=>{
+canvas.addEventListener('pointermove', e=>{
   if (e.pointerId !== lookId) return;
   const dx = e.clientX - lastX, dy = e.clientY - lastY;
   lastX = e.clientX; lastY = e.clientY;
-  player.yaw -= dx * 0.0045;
-  player.pitch = Math.max(-1.2, Math.min(0.9, player.pitch - dy * 0.004));
+  player.yaw -= dx * 0.005;
+  player.pitch = Math.max(-1.15, Math.min(0.85, player.pitch - dy * 0.0045));
 });
 addEventListener('pointerup', e=>{ if (e.pointerId === lookId) lookId = null; });
 
-// joystick
-const joy = document.getElementById('joy');
+const joyEl = document.getElementById('joy');
 const knob = document.getElementById('knob');
-let joyId = null, joyVec = { x:0, y:0 };
-function joyStart(e){
-  joyId = e.pointerId;
-  const r = joy.getBoundingClientRect();
-  joyCenter = { x: r.left + r.width/2, y: r.top + r.height/2 };
-  joyMove(e);
-}
-let joyCenter = { x:0, y:0 };
+let joyId = null, joyCenter = { x:0, y:0 }, stick = { x:0, y:0 };
 function joyMove(e){
   if (e.pointerId !== joyId) return;
   let dx = e.clientX - joyCenter.x, dy = e.clientY - joyCenter.y;
-  const len = Math.hypot(dx, dy), max = 50;
+  const len = Math.hypot(dx,dy), max = 50;
   if (len > max){ dx = dx/len*max; dy = dy/len*max; }
-  joystick = { x: dx/max, y: dy/max };
+  stick = { x: dx/max, y: dy/max };
   knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
 }
-function joyEnd(e){ if (e.pointerId === joyId){ joyId = null; joystick = {x:0,y:0}; knob.style.transform = ''; } }
-let joystick = { x:0, y:0 };
-joy.addEventListener('pointerdown', joyStart);
-joy.addEventListener('pointermove', joyMove);
-joy.addEventListener('pointerup', joyEnd);
-joy.addEventListener('pointercancel', joyEnd);
+joyEl.addEventListener('pointerdown', e=>{
+  e.preventDefault();
+  joyId = e.pointerId;
+  const r = joyEl.getBoundingClientRect();
+  joyCenter = { x: r.left + r.width/2, y: r.top + r.height/2 };
+  joyMove(e);
+});
+joyEl.addEventListener('pointermove', joyMove);
+joyEl.addEventListener('pointerup', e=>{
+  if (e.pointerId !== joyId) return;
+  joyId = null; stick = { x:0, y:0 }; knob.style.transform = '';
+});
 
 let wantJump = false;
 document.getElementById('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); wantJump = true; });
-
-document.getElementById('go').addEventListener('click', ()=>{
-  document.getElementById('start').style.display = 'none';
-});
+document.getElementById('go').addEventListener('click', ()=>{ document.getElementById('start').style.display = 'none'; });
+document.getElementById('load').textContent = 'pret';
 
 addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight;
@@ -245,37 +288,36 @@ addEventListener('resize', ()=>{
 });
 
 const clock = new THREE.Clock();
+let time = 0;
 
-function update(dt){
-  const speed = 6.2;
-  let mx = joystick.x, mz = joystick.y;
+function stepPlayer(dt){
+  const speed = 5.6;
+  let mx = stick.x, mz = stick.y;
   if (keys['w'] || keys['z']) mz -= 1;
   if (keys['s']) mz += 1;
   if (keys['a'] || keys['q']) mx -= 1;
   if (keys['d']) mx += 1;
-  const l = Math.hypot(mx, mz);
-  if (l > 1){ mx/=l; mz/=l; }
+  const l = Math.hypot(mx,mz);
+  if (l > 1){ mx /= l; mz /= l; }
 
-  const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
-  const dx = (mx*cos - mz*sin) * speed * dt;
-  const dz = (mx*sin + mz*cos) * speed * dt;
+  const s = Math.sin(player.yaw), c = Math.cos(player.yaw);
+  const nx = player.x + (mx*c - mz*s) * speed * dt;
+  const nz = player.z + (mx*s + mz*c) * speed * dt;
 
-  const nx = player.x + dx, nz = player.z + dz;
-  const hNext = heightAt(Math.round(nx), Math.round(nz));
-  if (hNext > -1){ player.x = nx; player.z = nz; }
+  if (heightAt(Math.round(nx), Math.round(nz)) > -1){ player.x = nx; player.z = nz; }
 
-  const ground = heightAt(Math.round(player.x), Math.round(player.z)) + 1.7;
-  player.vy -= 22 * dt;
+  const groundY = heightAt(Math.round(player.x), Math.round(player.z)) + EYE;
+  player.vy -= 24 * dt;
   player.y += player.vy * dt;
 
-  if (player.y <= ground){
-    if (player.vy < 0 && ground > 2.1) player.vy = 0;
-    player.y = Math.max(player.y, ground);
-    player.onGround = player.y <= ground + 0.01;
-    if (player.y < ground) player.y = ground;
+  if (player.y <= groundY){
+    player.y = groundY;
+    player.vy = 0;
+    player.onGround = true;
+  } else {
+    player.onGround = false;
   }
-
-  if (wantJump && player.onGround){ player.vy = 8.2; player.onGround = false; }
+  if (wantJump && player.onGround){ player.vy = 7.6; player.onGround = false; }
   wantJump = false;
 
   camera.position.set(player.x, player.y, player.z);
@@ -284,12 +326,32 @@ function update(dt){
   camera.rotation.x = player.pitch;
 }
 
-let acc = 0;
+function stepVillager(dt){
+  const t = path[pathIndex];
+  const dx = t[0] - villager.position.x;
+  const dz = t[1] - villager.position.z;
+  const d = Math.hypot(dx,dz);
+  if (d < 0.35){
+    pathIndex = (pathIndex + 1) % path.length;
+  } else {
+    const sp = 1.4;
+    villager.position.x += dx/d * sp * dt;
+    villager.position.z += dz/d * sp * dt;
+    villager.rotation.y = Math.atan2(dx, dz);
+  }
+  villager.position.y = heightAt(Math.round(villager.position.x), Math.round(villager.position.z)) + 0.7;
+  const swing = Math.sin(time*6) * 0.5;
+  const u = villager.userData;
+  u.legL.rotation.x = swing; u.legR.rotation.x = -swing;
+  u.armL.rotation.x = -swing*0.7; u.armR.rotation.x = swing*0.7;
+}
+
 function loop(){
   const dt = Math.min(clock.getDelta(), 0.05);
-  acc += dt;
-  waterMat.uniforms.t.value = acc;
-  update(dt);
+  time += dt;
+  waterMat.uniforms.t.value = time;
+  stepPlayer(dt);
+  stepVillager(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
